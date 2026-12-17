@@ -1,0 +1,25 @@
+<header class="site-head">
+<div class="dateline">
+<div class="wrap row between">
+<span><%= new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Dar_es_Salaam' }) %> · Dar es Salaam</span>
+<span class="dateline-links">
+<% if (user) { %><a href="/dashboard">My account</a><% } else { %><a href="/login">Sign in</a><a href="/insights/premium">Subscribe</a><% } %>
+</span>
+</div>
+</div>
+<nav aria-label="Main">
+<a class="logo" href="/"><img src="/logo.png" alt="KilimoSA, Trade Easy"></a>
+<div class="links">
+<a href="/#platform">Platform</a>
+<a href="/#how">How it works</a>
+<a href="/insights">Insights</a>
+<a href="/insights/premium">Premium</a>
+<a href="/#about">About</a>
+<% if (user) { %>
+<a class="btn" href="/dashboard">My dashboard</a>
+<% } else { %>
+<a class="btn" href="/register">Join KilimoSA</a>
+<% } %>
+</div>
+</nav>
+</header>

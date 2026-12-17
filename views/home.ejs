@@ -1,0 +1,141 @@
+<%- include('partials/head') %>
+<%- include('partials/site-header') %>
+<%
+const roles = [
+  { id: 'supplier', title: 'Sell to verified buyers', body: 'Farmers, cooperatives, aggregators and processors.', points: ['Sell locally, across Africa or for export', 'Receive offers from verified buyers', 'Payment held by KilimoSA until delivery', 'Build a rating that wins more buyers'] },
+  { id: 'buyer', title: 'Source with confidence', body: 'Wholesalers, millers, processors, traders and exporters.', points: ['Browse verified offers and prices', 'See every supplier’s rating and trade history', 'Prices in TZS, USD or other local currencies', 'Payment released only after delivery'] },
+  { id: 'financier', title: 'Fund real trade', body: 'Investors and lenders putting capital to work.', points: ['Fund verified, contracted trades', 'Check both parties’ ratings before you fund', 'Track each deal from farm to port', 'Agreed term and return on every deal'] },
+];
+const problems = [
+  ['Lack of information', 'Crop origins, prices, crop regulations and genuine businesses are hard to find.'],
+  ['Lack of trust', 'Parties do not trust each other. KilimoSA acts as the neutral third party, and ratings show who delivers.'],
+  ['Dormant funds', 'Savings sit idle. We channel them into real trade with managed risk.'],
+  ['A gap in the industry', 'More communities get the chance to take part in agricultural trade.'],
+];
+const steps = [
+  ['Verify', 'Every supplier, buyer and financier is checked before trading.'],
+  ['Match', 'Suppliers list produce; buyers make offers on verified lots.'],
+  ['Finance', 'Financiers can fund a contracted trade so it moves faster.'],
+  ['Inspect', 'KilimoSA samples, grades and inspects before delivery.'],
+  ['Settle', 'Payment is held and released when delivery is confirmed.'],
+  ['Rate', 'Each side rates the other, building a public trust score.'],
+];
+%>
+<main>
+<section class="hero">
+<div class="wrap">
+<div class="stack" style="flex:1 1 480px;gap:24px">
+<p class="eyebrow">Trusted agricultural trade · Tanzania, Africa &amp; the world</p>
+<h1>Win markets and reduce risk in agricultural trade</h1>
+<p class="lead">One platform where suppliers, buyers and financiers trade with confidence, from Mbeya to Kariakoo, Nairobi or overseas. KilimoSA verifies every member, checks quality and holds payment until delivery.</p>
+<div class="row"><a class="btn" href="/register">Get started</a><a class="btn ghost" href="#how">See how it works</a></div>
+</div>
+<% if (posts.length) { %>
+<aside class="headline-list hero-list" aria-label="From KilimoSA Insights">
+<h2 class="rule-head">From Insights</h2>
+<% posts.forEach(p => { %>
+<article>
+<p class="kicker"><% if (p.access === 'premium') { %><span class="badge-premium">Premium</span> <% } %><%= p.category || 'Insights' %></p>
+<h3><a href="/insights/articles/<%= p.slug %>"><%= p.title %></a></h3>
+</article>
+<% }) %>
+<a class="more-link" href="/insights">Read Insights →</a>
+</aside>
+<% } else { %>
+<div class="hero-visual" role="img" aria-label="Illustration of farm fields"></div>
+<% } %>
+</div>
+</section>
+
+<section class="section" id="platform">
+<div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:10px;max-width:680px"><p class="eyebrow">One platform, three accounts</p><h2 style="font-size:36px">Choose how you trade with KilimoSA</h2></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<% roles.forEach(r => { %>
+<div class="card role-card">
+<p class="eyebrow"><%= h.cap(r.id) %></p>
+<h3><%= r.title %></h3>
+<p class="muted"><%= r.body %></p>
+<ul><% r.points.forEach(p => { %><li><%= p %></li><% }) %></ul>
+<a class="btn" href="/register?role=<%= r.id %>">Join as a <%= r.id %></a>
+</div>
+<% }) %>
+</div>
+</div>
+</section>
+
+<section class="section dark">
+<div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:10px"><p class="eyebrow">Why KilimoSA exists</p><h2 style="font-size:36px">Four problems we solve</h2></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px">
+<% problems.forEach(p => { %><div class="problem"><h3 style="font-size:19px"><%= p[0] %></h3><p><%= p[1] %></p></div><% }) %>
+</div>
+</div>
+</section>
+
+<section class="section" id="how">
+<div class="wrap stack" style="gap:36px">
+<div class="stack" style="gap:10px"><p class="eyebrow">How it works</p><h2 style="font-size:36px">A trade on KilimoSA, step by step</h2></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+<% steps.forEach((s, i) => { %><div class="step"><span class="n">0<%= i + 1 %></span><h3 style="font-size:17px;font-family:"Source Sans 3",sans-serif"><%= s[0] %></h3><p class="small-text" style="color:var(--soft)"><%= s[1] %></p></div><% }) %>
+</div>
+</div>
+</section>
+
+<section class="section tint" id="insights">
+<div class="wrap stack" style="gap:28px">
+<div class="row between">
+<div class="stack" style="gap:10px;max-width:680px">
+<p class="eyebrow">KilimoSA Insights</p>
+<h2 style="font-size:36px">Learn the trade</h2>
+<p class="muted">Market news, prices, the crop calendar, video lessons and monthly writing competitions with cash prizes.</p>
+</div>
+<a class="btn ghost" href="/insights">Explore Insights</a>
+</div>
+<% if (openComp) { %>
+<div class="comp-banner">
+<div class="stack" style="gap:6px;flex:1 1 420px">
+<p class="eyebrow" style="color:var(--lime)">Writing competition · now open</p>
+<h3 style="font-size:24px"><%= openComp.title %></h3>
+<p class="small-text">Prize: <strong><%= openComp.prize_amount ? h.money(openComp.prize_amount, openComp.prize_currency) : 'To be announced' %></strong> · <%= h.AUDIENCES[openComp.audience] %><%= openComp.closes_on ? ' · Closes ' + h.date(openComp.closes_on) : '' %></p>
+</div>
+<a class="btn ghost" href="/insights/competitions/<%= openComp.slug %>">Enter now</a>
+</div>
+<% } %>
+
+</div>
+</section>
+
+<section class="section" style="padding:40px 0;border-bottom:1px solid var(--line)">
+<div class="wrap grid small">
+<div><p class="stat-big">Since 2019</p><p class="muted small-text">Trading in Tanzanian agriculture</p></div>
+<div><p class="stat-big"><%= stats.members %></p><p class="muted small-text">Verified members on the platform</p></div>
+<div><p class="stat-big"><%= stats.trades %></p><p class="muted small-text">Trades completed on the platform</p></div>
+<div><p class="stat-big">Local to global</p><p class="muted small-text">Trade within Tanzania, across Africa and worldwide</p></div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="wrap row" style="align-items:flex-start;gap:56px">
+<div class="stack" style="flex:1 1 420px">
+<p class="eyebrow">About KilimoSA</p>
+<h2 style="font-size:36px">Your problem is our problem</h2>
+<p style="color:var(--soft)"><strong>Mission:</strong> to decrease transaction costs and risks in the supply chain and make information easily accessible.</p>
+<p style="color:var(--soft)"><strong>Vision:</strong> to connect agricultural stakeholders within Africa and build authentic relationships that make the industry efficient and relevant.</p>
+</div>
+<div class="stack" style="flex:1 1 420px">
+<div class="value-item"><h3>Expert team</h3><p class="muted">Every project is handled by experienced professionals who know local markets.</p></div>
+<div class="value-item"><h3>Quality guaranteed</h3><p class="muted">We support you through every step so operations run smoothly and questions get answers.</p></div>
+<div class="value-item"><h3>Dynamic</h3><p class="muted">A young, diverse team set on changing how business is done in agriculture.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap row between" style="padding-top:56px;padding-bottom:56px">
+<div class="stack" style="gap:8px;max-width:640px"><h2 style="font-size:32px">Ready to trade with less risk?</h2><p>Talk to us: <a href="mailto:<%= contact.email %>"><%= contact.email %></a> · WhatsApp <a href="https://wa.me/<%= contact.whatsapp.replace(/[^0-9]/g, '') %>"><%= contact.whatsapp %></a></p></div>
+<a class="btn ghost" href="/register">Create your account</a>
+</div>
+</section>
+</main>
+<%- include('partials/site-footer') %>
