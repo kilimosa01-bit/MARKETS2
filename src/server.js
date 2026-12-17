@@ -49,6 +49,8 @@ app.use(session({
 
 app.locals.h = helpers;
 Object.assign(app.locals, { user: null, flash: null, csrfToken: '', path: '' });
+// Changes on every deploy, so browsers fetch the new stylesheet instead of an old saved copy.
+app.locals.assetVersion = Date.now().toString(36);
 app.locals.demo = demoEnabled() ? { accounts: DEMO_ACCOUNTS, password: DEMO_PASSWORD } : null;
 app.locals.contact = {
   email: process.env.CONTACT_EMAIL || 'ops@kilimosa.com',
